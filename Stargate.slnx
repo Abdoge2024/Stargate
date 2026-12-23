@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/ACTS.Web/" />
+  <Project Path="ACTS.API/ACTS.API.csproj" />
+  <Project Path="ACTS.UnitTestings/ACTS.API.UnitTestings.csproj" />
+</Solution>

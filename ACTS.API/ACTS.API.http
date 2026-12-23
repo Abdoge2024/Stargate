@@ -1,0 +1,6 @@
+@ACTS.API_HostAddress = http://localhost:5252
+
+GET {{ACTS.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
