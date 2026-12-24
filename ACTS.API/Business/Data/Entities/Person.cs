@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace StargateAPI.Business.Data
+namespace ACTS.API.Business.Data.Entities
 {
     [Table("Person")]
     public class Person
@@ -23,8 +23,20 @@ namespace StargateAPI.Business.Data
         {
             builder.HasKey(x => x.Id);
             builder.Property(x => x.Id).ValueGeneratedOnAdd();
-            builder.HasOne(z => z.AstronautDetail).WithOne(z => z.Person).HasForeignKey<AstronautDetail>(z => z.PersonId);
-            builder.HasMany(z => z.AstronautDuties).WithOne(z => z.Person).HasForeignKey(z => z.PersonId);
+
+            // Rule 1: a person is uniquely identified by name
+            builder.Property(x => x.Name).IsRequired().HasMaxLength(200);
+            builder.HasIndex(x => x.Name).IsUnique();
+
+            builder.HasOne(z => z.AstronautDetail)
+                .WithOne(z => z.Person)
+                .HasForeignKey<AstronautDetail>(z => z.PersonId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasMany(z => z.AstronautDuties)
+                .WithOne(z => z.Person)
+                .HasForeignKey(z => z.PersonId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

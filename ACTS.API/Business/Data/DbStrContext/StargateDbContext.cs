@@ -1,25 +1,26 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using ACTS.API.Business.Data.Entities;
+using Microsoft.EntityFrameworkCore;
 using System.Data;
 
-namespace StargateAPI.Business.Data
+namespace ACTS.API.Business.Data.DbStrContext
 {
-    public class StargateContext : DbContext
+    public class StargateDbContext : DbContext
     {
         public IDbConnection Connection => Database.GetDbConnection();
         public DbSet<Person> People { get; set; }
         public DbSet<AstronautDetail> AstronautDetails { get; set; }
         public DbSet<AstronautDuty> AstronautDuties { get; set; }
 
-        public StargateContext(DbContextOptions<StargateContext> options)
+        public StargateDbContext(DbContextOptions<StargateDbContext> options)
         : base(options)
         {
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyConfigurationsFromAssembly(typeof(StargateContext).Assembly);
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(StargateDbContext).Assembly);
 
-            //SeedData(modelBuilder);
+            SeedData(modelBuilder);
 
             base.OnModelCreating(modelBuilder);
         }
@@ -49,7 +50,7 @@ namespace StargateAPI.Business.Data
                         PersonId = 1,
                         CurrentRank = "1LT",
                         CurrentDutyTitle = "Commander",
-                        CareerStartDate = DateTime.Now
+                        CareerStartDate = new DateTime(2020, 1, 1)
                     }
                 );
 
@@ -59,7 +60,7 @@ namespace StargateAPI.Business.Data
                     {
                         Id = 1,
                         PersonId = 1,
-                        DutyStartDate = DateTime.Now,
+                        DutyStartDate = new DateTime(2020, 1, 1),
                         DutyTitle = "Commander",
                         Rank = "1LT"
                     }

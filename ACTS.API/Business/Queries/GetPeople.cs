@@ -1,6 +1,6 @@
-﻿using Dapper;
+﻿using ACTS.API.Business.Data.DbStrContext;
+using Dapper;
 using MediatR;
-using StargateAPI.Business.Data;
 using StargateAPI.Business.Dtos;
 using StargateAPI.Controllers;
 
@@ -13,8 +13,8 @@ namespace StargateAPI.Business.Queries
 
     public class GetPeopleHandler : IRequestHandler<GetPeople, GetPeopleResult>
     {
-        public readonly StargateContext _context;
-        public GetPeopleHandler(StargateContext context)
+        public readonly StargateDbContext _context;
+        public GetPeopleHandler(StargateDbContext context)
         {
             _context = context;
         }

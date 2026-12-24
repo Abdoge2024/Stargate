@@ -1,8 +1,9 @@
-﻿using Dapper;
+﻿using ACTS.API.Business.Data.DbStrContext;
+using ACTS.API.Business.Data.Entities;
+using Dapper;
 using MediatR;
 using MediatR.Pipeline;
 using Microsoft.EntityFrameworkCore;
-using StargateAPI.Business.Data;
 using StargateAPI.Controllers;
 using System.Net;
 
@@ -21,9 +22,9 @@ namespace StargateAPI.Business.Commands
 
     public class CreateAstronautDutyPreProcessor : IRequestPreProcessor<CreateAstronautDuty>
     {
-        private readonly StargateContext _context;
+        private readonly StargateDbContext _context;
 
-        public CreateAstronautDutyPreProcessor(StargateContext context)
+        public CreateAstronautDutyPreProcessor(StargateDbContext context)
         {
             _context = context;
         }
@@ -44,9 +45,9 @@ namespace StargateAPI.Business.Commands
 
     public class CreateAstronautDutyHandler : IRequestHandler<CreateAstronautDuty, CreateAstronautDutyResult>
     {
-        private readonly StargateContext _context;
+        private readonly StargateDbContext _context;
 
-        public CreateAstronautDutyHandler(StargateContext context)
+        public CreateAstronautDutyHandler(StargateDbContext context)
         {
             _context = context;
         }

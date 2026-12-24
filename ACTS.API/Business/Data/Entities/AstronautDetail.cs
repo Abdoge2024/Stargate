@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace StargateAPI.Business.Data
+namespace ACTS.API.Business.Data.Entities
 {
     [Table("AstronautDetail")]
     public class AstronautDetail
@@ -17,9 +17,10 @@ namespace StargateAPI.Business.Data
 
         public DateTime CareerStartDate { get; set; }
 
+        // Null until retired (rule 7)
         public DateTime? CareerEndDate { get; set; }
 
-        public virtual Person Person { get; set; }
+        public virtual Person Person { get; set; } = null!;
     }
 
     public class AstronautDetailConfiguration : IEntityTypeConfiguration<AstronautDetail>
@@ -28,6 +29,12 @@ namespace StargateAPI.Business.Data
         {
             builder.HasKey(x => x.Id);
             builder.Property(x => x.Id).ValueGeneratedOnAdd();
+
+            // Keep these lengths the same as AstronautDuty
+            builder.Property(x => x.CurrentRank).IsRequired().HasMaxLength(50);
+            builder.Property(x => x.CurrentDutyTitle).IsRequired().HasMaxLength(100);
+            builder.Property(x => x.CareerStartDate).HasColumnType("date");
+            builder.Property(x => x.CareerEndDate).HasColumnType("date");
         }
     }
 }

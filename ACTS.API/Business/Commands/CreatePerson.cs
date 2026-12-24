@@ -1,8 +1,10 @@
-﻿using MediatR;
+﻿using ACTS.API.Business.Data.DbStrContext;
+using ACTS.API.Business.Data.Entities;
+using MediatR;
 using MediatR.Pipeline;
 using Microsoft.EntityFrameworkCore;
-using StargateAPI.Business.Data;
 using StargateAPI.Controllers;
+
 
 namespace StargateAPI.Business.Commands
 {
@@ -13,8 +15,8 @@ namespace StargateAPI.Business.Commands
 
     public class CreatePersonPreProcessor : IRequestPreProcessor<CreatePerson>
     {
-        private readonly StargateContext _context;
-        public CreatePersonPreProcessor(StargateContext context)
+        private readonly StargateDbContext _context;
+        public CreatePersonPreProcessor(StargateDbContext context)
         {
             _context = context;
         }
@@ -30,9 +32,9 @@ namespace StargateAPI.Business.Commands
 
     public class CreatePersonHandler : IRequestHandler<CreatePerson, CreatePersonResult>
     {
-        private readonly StargateContext _context;
+        private readonly StargateDbContext _context;
 
-        public CreatePersonHandler(StargateContext context)
+        public CreatePersonHandler(StargateDbContext context)
         {
             _context = context;
         }

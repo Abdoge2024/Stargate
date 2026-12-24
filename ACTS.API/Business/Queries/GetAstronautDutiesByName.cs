@@ -1,6 +1,7 @@
-﻿using Dapper;
+﻿using ACTS.API.Business.Data.DbStrContext;
+using ACTS.API.Business.Data.Entities;
+using Dapper;
 using MediatR;
-using StargateAPI.Business.Data;
 using StargateAPI.Business.Dtos;
 using StargateAPI.Controllers;
 
@@ -13,9 +14,9 @@ namespace StargateAPI.Business.Queries
 
     public class GetAstronautDutiesByNameHandler : IRequestHandler<GetAstronautDutiesByName, GetAstronautDutiesByNameResult>
     {
-        private readonly StargateContext _context;
+        private readonly StargateDbContext _context;
 
-        public GetAstronautDutiesByNameHandler(StargateContext context)
+        public GetAstronautDutiesByNameHandler(StargateDbContext context)
         {
             _context = context;
         }
