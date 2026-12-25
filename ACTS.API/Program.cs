@@ -32,11 +32,11 @@ var app = builder.Build();
 
 app.UseMiddleware<ProcessLoggingMiddleware>();
 
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-    app.MapScalarApiReference();   // test page at /scalar
-}
+//if (app.Environment.IsDevelopment())
+//{
+   // app.MapOpenApi();
+   // app.MapScalarApiReference();   // test page at /scalar
+//}
 
 app.UseHttpsRedirection();
 app.UseAuthorization();
