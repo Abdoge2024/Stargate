@@ -1,4 +1,4 @@
-name: Test and deploy ACTS API
+name: Test and deploy ACTS
 
 on:
   push:
@@ -22,11 +22,30 @@ jobs:
         with:
           dotnet-version: '9.x'
 
-      - name: Run tests
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Test API
         run: dotnet test ACTS.API.UnitTestings --configuration Release
+
+      - name: Test and build page
+        working-directory: ACTS.Web/ACTS.UI
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm test -- --watch=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build
 
       - name: Publish API
         run: dotnet publish ACTS.API --configuration Release --output publish
+
+      - name: Add page to the published API
+        run: |
+          New-Item -ItemType Directory -Force publish/wwwroot
+          Copy-Item ACTS.Web/ACTS.UI/dist/acts-ui/browser/* publish/wwwroot -Recurse -Force
 
       - name: Login to Azure
         uses: azure/login@v2
