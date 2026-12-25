@@ -1,10 +1,13 @@
 ﻿namespace StargateAPI.Business.Dtos
 {
-    public class PersonAstronaut
+    /// <summary>
+    /// 
+    /// </summary>
+    public class PersonAstronautDTO
     {
         public int PersonId { get; set; }
 
-        public string Name { get; set; } = string.Empty;
+        public  string Name { get; set; } = string.Empty;
 
         public string CurrentRank { get; set; } = string.Empty;
 

@@ -4,6 +4,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ACTS.API.Business.Data.Entities
 {
+    /// <summary>
+    /// 
+    /// </summary>
     [Table("AstronautDetail")]
     public class AstronautDetail
     {
@@ -22,6 +25,9 @@ namespace ACTS.API.Business.Data.Entities
 
         public virtual Person Person { get; set; } = null!;
     }
+    /// <summary>
+    /// 
+    /// </summary>
 
     public class AstronautDetailConfiguration : IEntityTypeConfiguration<AstronautDetail>
     {

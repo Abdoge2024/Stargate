@@ -3,12 +3,13 @@ using StargateAPI.Business.Dtos;
 
 namespace ACTS.API.Business.Repositories.interfaces
 {
+    /// <summary>
+    /// 
+    /// </summary>
     public interface IAstronaut
     {
-        Task<IEnumerable<PersonAstronaut>> GetPersonAstronautDutyAsync();
-
-        Task<PersonAstronaut> CreatePersonAstronautAsync(PersonAstronaut patient);
-
+        Task<List<AstronautDuty>> GetDutiesAsync(int personId);
+        Task<AstronautDuty> AddDutyAsync(string name, string rank, string dutyTitle, DateTime startDate);
 
     }
 

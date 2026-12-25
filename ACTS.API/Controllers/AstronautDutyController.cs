@@ -1,8 +1,10 @@
-﻿using MediatR;
+﻿using StargateAPI.Business.Dtos;
+using ACTS.API.Business.Repositories.interfaces;
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using StargateAPI.Business.Commands;
-using StargateAPI.Business.Queries;
-using System.Net;
+using ACTS.API.Business.Dtos;
+
+
 
 namespace StargateAPI.Controllers
 {
@@ -10,40 +12,57 @@ namespace StargateAPI.Controllers
     [Route("[controller]")]
     public class AstronautDutyController : ControllerBase
     {
-        private readonly IMediator _mediator;
-        public AstronautDutyController(IMediator mediator)
+        private readonly IPerson _person;
+        private readonly IAstronaut _astronaut;
+        private readonly IMapper _mapper;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="person"></param>
+        /// <param name="astronaut"></param>
+        /// <param name="mapper"></param>
+        public AstronautDutyController(IPerson person, IAstronaut astronaut, IMapper mapper)
         {
-            _mediator = mediator;
+            _person = person;
+            _astronaut = astronaut;
+            _mapper = mapper;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
         [HttpGet("{name}")]
         public async Task<IActionResult> GetAstronautDutiesByName(string name)
         {
-            try
-            {
-                var result = await _mediator.Send(new GetPersonByName()
-                {
-                    Name = name
-                });
+            var person = await _person.GetPersonByName(name);
+            if (person is null)
+                return NotFound(new { message = $"'{name}' was not found." });
 
-                return this.GetResponse(result);
-            }
-            catch (Exception ex)
+            var duties = await _astronaut.GetDutiesAsync(person.Id);
+            return Ok(new
             {
-                return this.GetResponse(new BaseResponse()
-                {
-                    Message = ex.Message,
-                    Success = false,
-                    ResponseCode = (int)HttpStatusCode.InternalServerError
-                });
-            }            
+                person = _mapper.Map<PersonAstronautDTO>(person),
+                astronautDuties = _mapper.Map<List<AstronautDutyDTO>>(duties)
+            });
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
         [HttpPost("")]
-        public async Task<IActionResult> CreateAstronautDuty([FromBody] CreateAstronautDuty request)
+        public async Task<IActionResult> CreateAstronautDuty(
+            [FromBody] AstronautDutyRequestDTO request)
         {
-                var result = await _mediator.Send(request);
-                return this.GetResponse(result);           
+            var duty = await _astronaut.AddDutyAsync(
+                request.Name, request.Rank, request.DutyTitle, request.DutyStartDate);
+
+            return CreatedAtAction(nameof(GetAstronautDutiesByName),
+                new { name = request.Name.Trim() }, new { id = duty.Id });
         }
     }
 }

@@ -4,6 +4,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ACTS.API.Business.Data.Entities
 {
+    /// <summary>
+    /// 
+    /// </summary>
     [Table("AstronautDuty")]
     public class AstronautDuty
     {
@@ -17,12 +20,14 @@ namespace ACTS.API.Business.Data.Entities
 
         public DateTime DutyStartDate { get; set; }
 
-        // Null = current duty (rule 4)
+       
         public DateTime? DutyEndDate { get; set; }
 
         public virtual Person Person { get; set; } = null!;
     }
-
+    /// <summary>
+    /// 
+    /// </summary>
     public class AstronautDutyConfiguration : IEntityTypeConfiguration<AstronautDuty>
     {
         public void Configure(EntityTypeBuilder<AstronautDuty> builder)

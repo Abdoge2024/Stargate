@@ -64,6 +64,39 @@ namespace ACTS.API.Migrations
                             CurrentDutyTitle = "Commander",
                             CurrentRank = "1LT",
                             PersonId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CareerStartDate = new DateTime(2015, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CurrentDutyTitle = "Commander",
+                            CurrentRank = "LTC",
+                            PersonId = 3
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CareerEndDate = new DateTime(2022, 12, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CareerStartDate = new DateTime(2008, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CurrentDutyTitle = "RETIRED",
+                            CurrentRank = "COL",
+                            PersonId = 4
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CareerStartDate = new DateTime(2024, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CurrentDutyTitle = "Payload Specialist",
+                            CurrentRank = "CPT",
+                            PersonId = 5
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CareerStartDate = new DateTime(2019, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CurrentDutyTitle = "Pilot",
+                            CurrentRank = "CPT",
+                            PersonId = 7
                         });
                 });
 
@@ -116,7 +149,119 @@ namespace ACTS.API.Migrations
                             DutyTitle = "Commander",
                             PersonId = 1,
                             Rank = "1LT"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DutyEndDate = new DateTime(2018, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyStartDate = new DateTime(2015, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyTitle = "Pilot",
+                            PersonId = 3,
+                            Rank = "CPT"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DutyEndDate = new DateTime(2021, 8, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyStartDate = new DateTime(2018, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyTitle = "Mission Specialist",
+                            PersonId = 3,
+                            Rank = "MAJ"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            DutyStartDate = new DateTime(2021, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyTitle = "Commander",
+                            PersonId = 3,
+                            Rank = "LTC"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            DutyEndDate = new DateTime(2014, 5, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyStartDate = new DateTime(2008, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyTitle = "Pilot",
+                            PersonId = 4,
+                            Rank = "MAJ"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            DutyEndDate = new DateTime(2022, 12, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyStartDate = new DateTime(2014, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyTitle = "Commander",
+                            PersonId = 4,
+                            Rank = "COL"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            DutyStartDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyTitle = "RETIRED",
+                            PersonId = 4,
+                            Rank = "COL"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            DutyStartDate = new DateTime(2024, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyTitle = "Payload Specialist",
+                            PersonId = 5,
+                            Rank = "CPT"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            DutyEndDate = new DateTime(2023, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyStartDate = new DateTime(2019, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyTitle = "Flight Engineer",
+                            PersonId = 7,
+                            Rank = "1LT"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            DutyStartDate = new DateTime(2023, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DutyTitle = "Pilot",
+                            PersonId = 7,
+                            Rank = "CPT"
                         });
+                });
+
+            modelBuilder.Entity("ACTS.API.Business.Data.Entities.Loggers+ProcessLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Exception")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Level")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Process")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedUtc");
+
+                    b.ToTable("ProcessLog");
                 });
 
             modelBuilder.Entity("ACTS.API.Business.Data.Entities.Person", b =>
@@ -130,7 +275,8 @@ namespace ACTS.API.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasColumnType("nvarchar(200)")
+                        .UseCollation("SQL_Latin1_General_CP1_CI_AS");
 
                     b.HasKey("Id");
 
@@ -149,6 +295,31 @@ namespace ACTS.API.Migrations
                         {
                             Id = 2,
                             Name = "Jane Doe"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Maria Lopez"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "David Chen"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Sarah Johnson"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Michael Brown"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Emily Davis"
                         });
                 });
 
