@@ -32,10 +32,14 @@ var app = builder.Build();
 
 app.UseMiddleware<ProcessLoggingMiddleware>();
 
+app.UseStaticFiles();
+app.MapControllers();
+app.MapFallbackToFile("index.html");   // the main address opens this page
+
 //if (app.Environment.IsDevelopment())
 //{
-   // app.MapOpenApi();
-   // app.MapScalarApiReference();   // test page at /scalar
+// app.MapOpenApi();
+// app.MapScalarApiReference();   // test page at /scalar
 //}
 
 app.UseHttpsRedirection();
