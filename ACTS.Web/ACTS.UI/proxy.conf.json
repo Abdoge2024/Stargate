@@ -1,0 +1,4 @@
+{
+  "/Person": { "target": "http://localhost:5252", "secure": false, "changeOrigin": true },
+  "/AstronautDuty": { "target": "http://localhost:5252", "secure": false, "changeOrigin": true }
+}

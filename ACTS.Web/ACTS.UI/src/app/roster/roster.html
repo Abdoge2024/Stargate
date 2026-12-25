@@ -1,0 +1,114 @@
+<header>
+  <h1>Astronaut Career Tracking System</h1>
+  <button class="primary" type="button" [attr.aria-expanded]="adding()" (click)="adding.set(true)">Add a person</button>
+</header>
+
+@if (adding()) {
+  <section class="new-person" aria-label="Add a person">
+    <app-add-person (closed)="closeAdd($event)" />
+  </section>
+}
+
+<main>
+  @if (store.peopleError(); as error) {
+    <div class="message">
+      <h2>People could not be loaded</h2>
+      <p>{{ error }}</p>
+      <button class="primary" type="button" (click)="start()">Try again</button>
+    </div>
+  } @else if (!store.people()) {
+    <div class="skeleton" aria-hidden="true">
+      @for (row of [1, 2, 3, 4, 5]; track row) { <span></span> }
+    </div>
+  } @else {
+    <div class="tools">
+      <div class="search">
+        <label for="search">Find a person</label>
+        <input id="search" type="search" autocomplete="off" [value]="search()" (input)="search.set(text($event))">
+      </div>
+      <div class="filters" role="group" aria-label="Show">
+        @for (item of filters(); track item.key) {
+          <button type="button" [attr.aria-pressed]="filter() === item.key" (click)="filter.set(item.key)">
+            {{ item.label }} <span>{{ item.count }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="chart" [style.--today]="axis().todayLeft + '%'">
+      <div class="axis" aria-hidden="true">
+        <span></span>
+        <div class="years">
+          @for (tick of axis().ticks; track tick.year) {
+            <span [style.left.%]="tick.left">{{ tick.year }}</span>
+          }
+          <span class="today">Today</span>
+        </div>
+      </div>
+
+      <ul>
+        @for (person of visible(); track person.personId) {
+          <li [class.open]="store.openName() === person.name">
+            <button type="button" class="row" [attr.aria-expanded]="store.openName() === person.name" (click)="toggle(person)">
+              <span class="who">
+                <strong>{{ person.name }}</strong>
+                <span>{{ summary(person) }}</span>
+              </span>
+              @if (person.careerStartDate) {
+                @let bar = axis().span(person.careerStartDate, person.careerEndDate);
+                <span class="lane">
+                  <span class="bar" [class]="statusOf(person)" [style.left.%]="bar.left" [style.width.%]="bar.width"></span>
+                  <span class="hidden">Career {{ careerDates(person) }}</span>
+                </span>
+              } @else {
+                <span class="lane empty"></span>
+              }
+            </button>
+
+            @if (store.openName() === person.name) {
+              <div class="career">
+                @if (store.careerError(); as error) {
+                  <div class="message">
+                    <p>{{ error }}</p>
+                    <button class="primary" type="button" (click)="retry()">Try again</button>
+                  </div>
+                } @else if (store.career(); as career) {
+                  @if (career.astronautDuties.length) {
+                    <ol reversed>
+                      @for (duty of career.astronautDuties; track duty.id) {
+                        @let bar = axis().span(duty.dutyStartDate, duty.dutyEndDate);
+                        <li class="duty" [class.current]="!duty.dutyEndDate">
+                          <span class="who">
+                            <strong>{{ isRetirement(duty) ? 'Retired' : duty.dutyTitle }}</strong>
+                            <span>{{ duty.rank }}, {{ dutyDates(duty) }}</span>
+                          </span>
+                          <span class="lane">
+                            <span class="bar" [class.retired]="isRetirement(duty)" [class.now]="!duty.dutyEndDate && !isRetirement(duty)"
+                              [style.left.%]="bar.left" [style.width.%]="bar.width"></span>
+                          </span>
+                        </li>
+                      }
+                    </ol>
+                  } @else {
+                    <p class="nothing">{{ person.name }} is on record but has never had an astronaut duty. Add one to start a career.</p>
+                  }
+                  <app-add-duty [career]="career" />
+                } @else {
+                  <div class="skeleton" aria-hidden="true"><span></span><span></span></div>
+                }
+              </div>
+            }
+          </li>
+        } @empty {
+          <li class="message">
+            <p>No one matches. Clear the search or choose a different group.</p>
+            <button class="quiet" type="button" (click)="search.set(''); filter.set('all')">Show everyone</button>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+  @if (store.people() && person() && store.careerError() && !openIsVisible()) {
+    <div class="message"><p>{{ store.careerError() }}</p></div>
+  }
+</main>
