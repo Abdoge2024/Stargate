@@ -57,7 +57,6 @@ export class CareerStore {
     }
   }
 
-  // Both return an error message, or null when it worked.
   async addPerson(name: string): Promise<{ person?: Person; error?: string }> {
     this.working(`Adding ${name}`);
     try {
@@ -68,6 +67,21 @@ export class CareerStore {
       return { person };
     } catch (error) {
       this.failed(`${name} was not added`);
+      return { error: errorMessage(error) };
+    }
+  }
+
+  async renamePerson(current: string, name: string): Promise<{ person?: Person; error?: string }> {
+    this.working(`Renaming ${current}`);
+    try {
+      const person = await this.api.renamePerson(current, name);
+      this.people.update((people) => (people ?? [])
+        .map((p) => (p.personId === person.personId ? person : p))
+        .sort((a, b) => a.name.localeCompare(b.name)));
+      this.done(`${current} is now ${person.name}`);
+      return { person };
+    } catch (error) {
+      this.failed(`${current} was not renamed`);
       return { error: errorMessage(error) };
     }
   }

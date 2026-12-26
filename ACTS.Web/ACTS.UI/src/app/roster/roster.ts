@@ -4,6 +4,7 @@ import { AddDuty } from '../add-duty/add-duty';
 import { AddPerson } from '../add-person/add-person';
 import { CareerStore } from '../career-store';
 import { formatDay, today } from '../dates';
+import { RenamePerson } from '../rename-person/rename-person';
 import { AstronautDuty, Person, PersonStatus, RETIRED, statusOf } from '../models';
 import { TimeAxis } from '../time-axis';
 
@@ -11,7 +12,7 @@ type Filter = 'all' | PersonStatus;
 
 @Component({
   selector: 'app-roster',
-  imports: [AddDuty, AddPerson],
+  imports: [AddDuty, AddPerson, RenamePerson],
   templateUrl: './roster.html',
   styleUrl: './roster.css',
 })
@@ -83,6 +84,11 @@ export class Roster {
     if (!name) return;
     this.search.set('');
     this.filter.set('all');
+    this.go(name);
+  }
+
+  protected showRenamed(name: string): void {
+    this.search.set('');
     this.go(name);
   }
 

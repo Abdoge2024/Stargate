@@ -93,6 +93,7 @@
                     <p class="nothing">{{ person.name }} is on record but has never had an astronaut duty. Add one to start a career.</p>
                   }
                   <app-add-duty [career]="career" />
+                  <app-rename-person [name]="person.name" (renamed)="showRenamed($event)" />
                 } @else {
                   <div class="skeleton" aria-hidden="true"><span></span><span></span></div>
                 }

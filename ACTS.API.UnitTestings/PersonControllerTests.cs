@@ -132,8 +132,30 @@ namespace ACTS.API.UnitTestings
             await Assert.ThrowsAsync<InvalidOperationException>(() =>
                 _controller.CreatePerson(new PersonNameRequest { Name = "Tom Reed" }));
         }
+        [Fact]
+        public async Task UpdatePerson_ReturnsTheRenamedPerson()
+        {
+            _person.Setup(p => p.UpdatePersonNameAsync("Tom Reed", "Thomas Reed"))
+                .ReturnsAsync(new Person { Id = 8, Name = "Thomas Reed" });
 
-       
-      
+            var result = Assert.IsType<OkObjectResult>(await _controller.UpdatePerson(
+                "Tom Reed", new PersonNameRequest { Name = "Thomas Reed" }));
+
+            Assert.Equal("Thomas Reed", TestHelpers.Body(result)
+                .GetProperty("person").GetProperty("name").GetString());
+        }
+
+        [Fact]
+        public async Task UpdatePerson_LetsNotFoundErrorReachTheMiddleware()
+        {
+            _person.Setup(p => p.UpdatePersonNameAsync("Nobody", "Someone"))
+                .ThrowsAsync(new KeyNotFoundException("'Nobody' was not found."));
+
+            await Assert.ThrowsAsync<KeyNotFoundException>(() => _controller.UpdatePerson(
+                "Nobody", new PersonNameRequest { Name = "Someone" }));
+        }
+
+
+
     }
 }

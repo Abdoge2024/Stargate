@@ -21,6 +21,11 @@ export class ActsApi {
     return (await firstValueFrom(this.http.post<{ person: Person }>('/Person', { name }))).person;
   }
 
+  async renamePerson(currentName: string, name: string): Promise<Person> {
+    const url = `/Person/${encodeURIComponent(currentName)}`;
+    return (await firstValueFrom(this.http.put<{ person: Person }>(url, { name }))).person;
+  }
+
   getCareer(name: string): Promise<Career> {
     return firstValueFrom(this.http.get<Career>(`/AstronautDuty/${encodeURIComponent(name)}`));
   }

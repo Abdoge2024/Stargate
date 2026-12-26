@@ -42,6 +42,14 @@ describe('ActsApi', () => {
     expect((await result).name).toBe('Tom Reed');
   });
 
+  it('renames a person at their current name', async () => {
+    const result = api.renamePerson('Tom Reed', 'Thomas Reed');
+    const request = http.expectOne({ method: 'PUT', url: '/Person/Tom%20Reed' });
+    expect(request.request.body).toEqual({ name: 'Thomas Reed' });
+    request.flush({ person: person({ name: 'Thomas Reed' }) });
+    expect((await result).name).toBe('Thomas Reed');
+  });
+
   it('sends a new duty', async () => {
     const duty = { name: 'Tom Reed', rank: 'CPT', dutyTitle: 'Pilot', dutyStartDate: '2024-01-15' };
     const result = api.addDuty(duty);
