@@ -39,6 +39,7 @@ The API runs at `http://localhost:5252`, with interactive documentation at `http
 | POST | `/Person` | Add a person | 201 |
 | GET | `/AstronautDuty/{name}` | Retrieve a person and their duties | 200 |
 | POST | `/AstronautDuty` | Add an astronaut duty | 201 |
+| PUT | `/Person/{name}` | Rename a person | 200 |
 
 Add a person:
 
