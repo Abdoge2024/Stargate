@@ -1,7 +1,7 @@
 :host { --who: clamp(13rem, 24vw, 19rem); display: block; }
 
 header { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; padding: 1.75rem var(--gutter) 1.5rem; }
-h1 { font-size: clamp(1.6rem, 3.4vw, 2.5rem); font-stretch: 118%; font-weight: 750; letter-spacing: -.02em; line-height: 1.05; max-width: 22ch; }
+h1 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-stretch: 118%; font-weight: 750; letter-spacing: -.02em; line-height: 1.05; }
 .new-person { background: var(--panel); padding: 1.25rem var(--gutter); border-block: 1px solid var(--line); }
 main { padding: 0 var(--gutter) 6rem; }
 
